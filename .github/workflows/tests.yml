@@ -1,0 +1,12 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy scipy scikit-learn joblib pyyaml openpyxl pytest
+      - run: python -m pytest tests/test_preprocessing.py tests/test_splitting.py tests/test_data.py -q
